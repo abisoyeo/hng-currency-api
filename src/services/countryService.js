@@ -145,26 +145,31 @@ async function generateSummaryImage(refreshTime) {
     const canvas = createCanvas(width, height);
     const ctx = canvas.getContext("2d");
 
-    // Background
-    ctx.fillStyle = "#ffffff";
+    // Background with gradient
+    const gradient = ctx.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, "#4A90E2");
+    gradient.addColorStop(1, "#357ABD");
+    ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
 
-    // Title
-    ctx.fillStyle = "#000000";
-    ctx.font = "bold 32px Arial";
-    ctx.fillText("Countries Summary", 50, 60);
+    // White text color for better contrast
+    ctx.fillStyle = "#ffffff";
+
+    // Title - using sans-serif (system font)
+    ctx.font = "bold 36px sans-serif";
+    ctx.fillText("Countries Summary", 50, 70);
 
     // Total countries
-    ctx.font = "24px Arial";
-    ctx.fillText(`Total Countries: ${totalCountries}`, 50, 120);
+    ctx.font = "28px sans-serif";
+    ctx.fillText(`Total Countries: ${totalCountries}`, 50, 130);
 
     // Top 5 countries header
-    ctx.font = "bold 28px Arial";
-    ctx.fillText("Top 5 Countries by GDP", 50, 180);
+    ctx.font = "bold 30px sans-serif";
+    ctx.fillText("Top 5 Countries by GDP", 50, 200);
 
     // Draw top 5 countries
-    ctx.font = "20px Arial";
-    let yPosition = 230;
+    ctx.font = "22px sans-serif";
+    let yPosition = 250;
     topCountries.forEach((country, index) => {
       const gdpFormatted = new Intl.NumberFormat("en-US", {
         style: "currency",
@@ -177,16 +182,16 @@ async function generateSummaryImage(refreshTime) {
         50,
         yPosition
       );
-      yPosition += 40;
+      yPosition += 50;
     });
 
     // Timestamp
-    ctx.font = "18px Arial";
-    ctx.fillStyle = "#666666";
+    ctx.font = "20px sans-serif";
+    ctx.fillStyle = "#E8F4FF";
     ctx.fillText(
       `Last Refreshed: ${refreshTime.toISOString()}`,
       50,
-      height - 50
+      height - 40
     );
 
     // Ensure cache directory exists
@@ -206,7 +211,6 @@ async function generateSummaryImage(refreshTime) {
     throw error;
   }
 }
-
 export async function getSummaryImagePath() {
   const imagePath = path.join(__dirname, "..", "..", "cache", "summary.png");
 
