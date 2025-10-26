@@ -111,7 +111,7 @@ export async function getSummaryImage(req, res, next) {
         error: "Summary image not found",
       });
     }
-
+    res.setHeader("Content-Type", "image/png");
     res.sendFile(imagePath);
   } catch (error) {
     next(error);
